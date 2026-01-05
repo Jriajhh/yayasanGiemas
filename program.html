@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth overflow-x-hidden">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Program Kami - Giemas Peduli Bangsa</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+          theme: {
+            extend: {
+              colors: {
+                'giemas-green': {
+                    DEFAULT: '#0A4236', 
+                    light: '#145E4F', 
+                    dark: '#052920'
+                },
+                'giemas-gold': {
+                    DEFAULT: '#C7A35B',
+                    light: '#E5C580',
+                },
+                'giemas-white': '#F9FAFB',
+              },
+              fontFamily: {
+                sans: ['Poppins', 'sans-serif'],
+              },
+              boxShadow: {
+                'gold-glow': '0 4px 20px -2px rgba(199, 163, 91, 0.3)',
+                'deep': '0 25px 50px -12px rgba(10, 66, 54, 0.25)',
+              }
+            }
+          }
+        }
+    </script>
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body, html {
+            overflow-x: hidden;
+            width: 100%;
+        }
+        .bg-hero-pattern {
+            background-color: #0A4236;
+            background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C7A35B' fill-opacity='0.08'%3E%3Cpath d='M50 50c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10c0 5.523-4.477 10-10 10s-10-4.477-10-10 4.477-10 10-10zM10 10c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10c0 5.523-4.477 10-10 10S0 15.523 0 10 4.477 0 10 0z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .slant-bottom { clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%); }
+        .text-gold-gradient {
+            background: linear-gradient(to right, #C7A35B, #E5C580);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-giemas-white text-gray-800 antialiased font-sans">
+
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-3 md:py-4">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="bg-white/95 backdrop-blur-xl rounded-full shadow-lg border border-white/40 px-5 py-3 flex justify-between items-center relative z-50">
+                <a href="index.html" class="flex items-center gap-3 group">
+                    <img src="logo1.png" alt="Logo" class="h-9 md:h-11 drop-shadow-sm">
+                    <div class="leading-tight block">
+                        <span class="block text-sm md:text-lg font-bold text-giemas-green tracking-tight">Giemas Peduli</span>
+                        <span class="block text-[8px] md:text-[10px] font-bold text-giemas-gold tracking-[0.15em] md:tracking-[0.25em] uppercase">Bangsa Foundation</span>
+                    </div>
+                </a>
+                
+                <div class="hidden md:flex space-x-1 items-center font-semibold text-sm text-giemas-green/80">
+                    <a href="index.html" class="px-4 py-2 rounded-full hover:text-giemas-green hover:bg-giemas-green/5 transition relative">Beranda</a>
+                    <a href="tentang.html" class="px-4 py-2 rounded-full hover:text-giemas-green hover:bg-giemas-green/5 transition relative">Tentang</a>
+                    <a href="program.html" class="px-4 py-2 rounded-full text-white bg-giemas-green shadow-lg transition relative font-bold transform hover:scale-105">Program</a>
+                    <a href="donasi.html" class="ml-4 bg-gradient-to-br from-giemas-gold to-giemas-gold-light text-white px-7 py-2.5 rounded-full shadow-gold-glow hover:shadow-lg hover:scale-105 transition transform font-bold flex items-center gap-2">
+                        <i class="fas fa-hand-holding-heart"></i> Donasi
+                    </a>
+                </div>
+
+                <button class="md:hidden text-giemas-green text-2xl focus:outline-none" onclick="toggleMenu()">
+                    <i class="fas fa-bars" id="menu-icon"></i>
+                </button>
+            </div>
+
+            <div id="mobile-menu" class="hidden absolute top-full left-4 right-4 mt-2 bg-white rounded-2xl shadow-2xl p-6 flex flex-col space-y-4 md:hidden z-40 border border-gray-100 transform origin-top transition-all duration-300">
+                <a href="index.html" class="font-semibold text-giemas-green hover:text-giemas-gold border-b border-gray-100 pb-2">Beranda</a>
+                <a href="tentang.html" class="font-semibold text-giemas-green hover:text-giemas-gold border-b border-gray-100 pb-2">Tentang Kami</a>
+                <a href="program.html" class="font-semibold text-giemas-green hover:text-giemas-gold border-b border-gray-100 pb-2">Program</a>
+                <a href="donasi.html" class="text-center bg-giemas-gold text-white py-3 rounded-xl font-bold shadow-md active:scale-95 transition">Donasi Sekarang</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="relative pt-32 pb-16 md:pt-40 md:pb-20 bg-hero-pattern slant-bottom">
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <span class="text-giemas-gold font-bold tracking-widest uppercase text-xs md:text-sm mb-2 block" data-aos="fade-down">Aksi Nyata</span>
+            <h1 class="text-3xl md:text-6xl font-extrabold text-white mb-6" data-aos="zoom-in">Program <span class="text-gold-gradient">Unggulan</span></h1>
+            <p class="text-white/80 max-w-2xl mx-auto text-sm md:text-lg font-light" data-aos="fade-up">
+                Pilar-pilar kebaikan yang kami susun untuk memberikan dampak luas dan berkelanjutan.
+            </p>
+        </div>
+    </header>
+
+    <section class="py-16 md:py-24 bg-gray-50">
+        <div class="container mx-auto px-4 md:px-6 space-y-12 md:space-y-20">
+
+            <div class="flex flex-col md:flex-row gap-6 md:gap-10 items-center bg-white rounded-[2rem] p-5 md:p-6 shadow-deep" data-aos="fade-up">
+                <div class="md:w-1/2 w-full h-56 md:h-80 rounded-3xl overflow-hidden relative group">
+                    <img src="beasiswa.jpeg" alt="Beasiswa" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    <div class="absolute inset-0 bg-giemas-green/20 group-hover:bg-transparent transition"></div>
+                </div>
+                <div class="md:w-1/2 p-2 md:p-4">
+                    <div class="flex items-center gap-2 text-giemas-gold font-bold uppercase text-xs tracking-wider mb-2">
+                        <i class="fas fa-graduation-cap"></i> Pendidikan
+                    </div>
+                    <h3 class="text-2xl md:text-3xl font-bold text-giemas-green mb-3 md:mb-4">Beasiswa Bebas Tunggakan</h3>
+                    <p class="text-gray-600 text-sm md:text-base mb-6 leading-relaxed">
+                        Program bantuan pelunasan tunggakan sekolah dan pemberian beasiswa penuh bagi siswa berprestasi.
+                    </p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-3 text-sm text-gray-700">
+                            <i class="fas fa-check-circle text-giemas-green"></i> SPP, Buku, dan Seragam
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-gray-700">
+                            <i class="fas fa-check-circle text-giemas-green"></i> Pembinaan Karakter
+                        </li>
+                    </ul>
+                    <a href="donasi.html" class="inline-block w-full md:w-auto text-center bg-giemas-green text-white px-8 py-3 rounded-full font-bold shadow-lg hover:bg-giemas-gold transition">
+                        Dukung Program Ini
+                    </a>
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row-reverse gap-6 md:gap-10 items-center bg-white rounded-[2rem] p-5 md:p-6 shadow-deep" data-aos="fade-up">
+                <div class="md:w-1/2 w-full h-56 md:h-80 rounded-3xl overflow-hidden relative group">
+                    <img src="tahfidz.jpeg" alt="Santunan" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    <div class="absolute inset-0 bg-giemas-green/20 group-hover:bg-transparent transition"></div>
+                </div>
+                <div class="md:w-1/2 p-2 md:p-4">
+                     <div class="flex items-center gap-2 text-giemas-gold font-bold uppercase text-xs tracking-wider mb-2">
+                        <i class="fas fa-hand-holding-heart"></i> Sosial
+                    </div>
+                    <h3 class="text-2xl md:text-3xl font-bold text-giemas-green mb-3 md:mb-4">Santunan & Pembinaan</h3>
+                    <p class="text-gray-600 text-sm md:text-base mb-6 leading-relaxed">
+                        Pendampingan psikososial dan spiritual kepada anak-anak yatim piatu agar tumbuh percaya diri.
+                    </p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-3 text-sm text-gray-700">
+                            <i class="fas fa-check-circle text-giemas-green"></i> Uang Saku Bulanan
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-gray-700">
+                            <i class="fas fa-check-circle text-giemas-green"></i> Kelas Tahfidz Al-Qur'an
+                        </li>
+                    </ul>
+                    <a href="donasi.html" class="inline-block w-full md:w-auto text-center bg-giemas-green text-white px-8 py-3 rounded-full font-bold shadow-lg hover:bg-giemas-gold transition">
+                        Dukung Program Ini
+                    </a>
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-6 md:gap-10 items-center bg-white rounded-[2rem] p-5 md:p-6 shadow-deep" data-aos="fade-up">
+                <div class="md:w-1/2 w-full h-56 md:h-80 rounded-3xl overflow-hidden relative group">
+                    <img src="bencana.jpg" alt="Bencana" class="w-full h-full object-cover group-hover:scale-110 transition duration-700">
+                    <div class="absolute inset-0 bg-giemas-green/20 group-hover:bg-transparent transition"></div>
+                </div>
+                <div class="md:w-1/2 p-2 md:p-4">
+                     <div class="flex items-center gap-2 text-giemas-gold font-bold uppercase text-xs tracking-wider mb-2">
+                        <i class="fas fa-first-aid"></i> Kemanusiaan
+                    </div>
+                    <h3 class="text-2xl md:text-3xl font-bold text-giemas-green mb-3 md:mb-4">Tanggap Bencana</h3>
+                    <p class="text-gray-600 text-sm md:text-base mb-6 leading-relaxed">
+                        Tim respon cepat yang siap terjun ke lokasi bencana alam untuk menyalurkan bantuan logistik.
+                    </p>
+                    <ul class="space-y-3 mb-8">
+                        <li class="flex items-center gap-3 text-sm text-gray-700">
+                            <i class="fas fa-check-circle text-giemas-green"></i> Posko Dapur Umum
+                        </li>
+                        <li class="flex items-center gap-3 text-sm text-gray-700">
+                            <i class="fas fa-check-circle text-giemas-green"></i> Trauma Healing
+                        </li>
+                    </ul>
+                    <a href="donasi.html" class="inline-block w-full md:w-auto text-center bg-giemas-green text-white px-8 py-3 rounded-full font-bold shadow-lg hover:bg-giemas-gold transition">
+                        Dukung Program Ini
+                    </a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="bg-giemas-green-dark pt-10 pb-10 text-giemas-white text-center border-t border-white/10">
+        <div class="container mx-auto px-6">
+            <h2 class="text-xl md:text-2xl font-bold mb-6 text-white">Siap Berbagi Kebaikan?</h2>
+            <a href="donasi.html" class="inline-block bg-giemas-gold hover:bg-giemas-gold-light text-white px-10 py-3 rounded-full font-bold transition">
+                Donasi Sekarang
+            </a>
+            <p class="font-medium text-white/50 mt-8 text-xs md:text-sm">&copy; 2024 Giemas Peduli Bangsa Foundation.</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ once: true, offset: 50, duration: 800 });
+        
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 10) {
+                navbar.classList.add('py-2');
+                navbar.classList.remove('py-4');
+            } else {
+                navbar.classList.add('py-4');
+                navbar.classList.remove('py-2');
+            }
+        });
+
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                menu.classList.add('hidden');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        }
+    </script>
+</body>
+</html>

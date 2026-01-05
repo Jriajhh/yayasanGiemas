@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth overflow-x-hidden">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Giemas Peduli Bangsa | Foundation Premium</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+          theme: {
+            extend: {
+              colors: {
+                'giemas-green': {
+                    DEFAULT: '#0A4236', 
+                    light: '#145E4F',   
+                    dark: '#052920'     
+                },
+                'giemas-gold': {
+                    DEFAULT: '#C7A35B', 
+                    light: '#E5C580',   
+                },
+                'giemas-white': '#F9FAFB', 
+              },
+              fontFamily: {
+                sans: ['Poppins', 'sans-serif'],
+              },
+              boxShadow: {
+                'gold-glow': '0 4px 20px -2px rgba(199, 163, 91, 0.3)',
+                'deep': '0 25px 50px -12px rgba(10, 66, 54, 0.25)',
+              }
+            }
+          }
+        }
+    </script>
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body, html {
+            overflow-x: hidden;
+            width: 100%;
+            position: relative;
+        }
+
+        .bg-hero-pattern {
+            background-color: #0A4236;
+            background-image: url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C7A35B' fill-opacity='0.08'%3E%3Cpath d='M50 50c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10c0 5.523-4.477 10-10 10s-10-4.477-10-10 4.477-10 10-10zM10 10c0-5.523 4.477-10 10-10s10 4.477 10 10-4.477 10-10 10c0 5.523-4.477 10-10 10S0 15.523 0 10 4.477 0 10 0z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        .slant-bottom {
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+        }
+        .slant-top {
+            clip-path: polygon(0 10%, 100% 0, 100% 100%, 0 100%);
+        }
+        
+        .text-gold-gradient {
+            background: linear-gradient(to right, #C7A35B, #E5C580);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-giemas-white text-gray-800 antialiased font-sans">
+
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-3 md:py-4">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="bg-white/95 backdrop-blur-xl rounded-full shadow-lg border border-white/40 px-5 py-3 flex justify-between items-center relative z-50">
+                <a href="#" class="flex items-center gap-3 group">
+                    <img src="logo1.png" alt="Logo" class="h-9 md:h-11 drop-shadow-sm group-hover:rotate-3 transition duration-300">
+                    <div class="leading-tight block"> <span class="block text-sm md:text-lg font-bold text-giemas-green tracking-tight">Giemas Peduli</span>
+                        <span class="block text-[8px] md:text-[10px] font-bold text-giemas-gold tracking-[0.15em] md:tracking-[0.25em] uppercase">Bangsa Foundation</span>
+                    </div>
+                </a>
+                
+                <div class="hidden md:flex space-x-1 items-center font-semibold text-sm text-giemas-green/80">
+                    <a href="#home" class="px-4 py-2 rounded-full hover:text-giemas-green hover:bg-giemas-green/5 transition relative group overflow-hidden">Beranda</a>
+                    <a href="tentang.html" class="px-4 py-2 rounded-full hover:text-giemas-green hover:bg-giemas-green/5 transition relative group overflow-hidden">Tentang</a>
+                    <a href="program.html" class="px-4 py-2 rounded-full hover:text-giemas-green hover:bg-giemas-green/5 transition relative group overflow-hidden">Program</a>
+                    <a href="donasi.html" class="ml-4 bg-gradient-to-br from-giemas-gold to-giemas-gold-light text-white px-7 py-2.5 rounded-full shadow-gold-glow hover:shadow-lg hover:scale-105 transition transform font-bold flex items-center gap-2">
+                        <i class="fas fa-hand-holding-heart"></i> Donasi
+                    </a>
+                </div>
+
+                <button class="md:hidden text-giemas-green text-2xl focus:outline-none" onclick="toggleMenu()">
+                    <i class="fas fa-bars" id="menu-icon"></i>
+                </button>
+            </div>
+            
+            <div id="mobile-menu" class="hidden absolute top-full left-4 right-4 mt-2 bg-white rounded-2xl shadow-2xl p-6 flex flex-col space-y-4 md:hidden z-40 border border-gray-100 transform origin-top transition-all duration-300">
+                <a href="#home" class="font-semibold text-giemas-green hover:text-giemas-gold border-b border-gray-100 pb-2" onclick="toggleMenu()">Beranda</a>
+                <a href="tentang.html" class="font-semibold text-giemas-green hover:text-giemas-gold border-b border-gray-100 pb-2" onclick="toggleMenu()">Tentang Kami</a>
+                <a href="program.html" class="font-semibold text-giemas-green hover:text-giemas-gold border-b border-gray-100 pb-2" onclick="toggleMenu()">Program</a>
+                <a href="donasi.html" class="text-center bg-giemas-gold text-white py-3 rounded-xl font-bold shadow-md active:scale-95 transition">Donasi Sekarang</a>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="relative min-h-[85vh] md:min-h-[90vh] flex items-center pt-32 pb-20 overflow-hidden slant-bottom bg-hero-pattern">
+        <div class="absolute inset-0 z-0">
+             <img src="anakanak.jpg" alt="Latar Belakang" class="w-full h-full object-cover opacity-20 mix-blend-overlay">
+             <div class="absolute inset-0 bg-gradient-to-r from-giemas-green-dark via-giemas-green to-giemas-green/90"></div>
+        </div>
+        
+        <div class="container mx-auto px-6 relative z-10 flex flex-col md:flex-row items-center justify-between gap-12">
+            <div class="md:w-3/5 text-white text-center md:text-left" data-aos="fade-up" data-aos-duration="1000"> <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/10 border border-white/20 text-giemas-gold-light text-xs md:text-sm font-bold mb-6 backdrop-blur-sm">
+                    <i class="fas fa-star animate-pulse"></i> Lembaga Filantropi Terpercaya
+                </div>
+                
+                <h1 class="text-4xl md:text-7xl font-extrabold mb-6 leading-tight">
+                    Ukiran Senyum <br>
+                    <span class="text-gold-gradient drop-shadow-lg">Anak Negeri.</span>
+                </h1>
+                
+                <p class="text-base md:text-xl text-gray-200 mb-10 max-w-xl mx-auto md:mx-0 leading-relaxed opacity-90 font-light">
+                    Jembatan kebaikan Anda untuk mewujudkan pendidikan yang layak dan kehidupan yang lebih sejahtera.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                    <a href="donasi.html" class="group bg-giemas-gold hover:bg-giemas-gold-light text-white px-8 py-3 md:px-10 md:py-4 rounded-full font-bold shadow-gold-glow transition-all duration-300 flex items-center justify-center gap-3 text-base md:text-lg">
+                        Salurkan Donasi
+                        <i class="fas fa-arrow-right group-hover:translate-x-2 transition"></i>
+                    </a>
+                    <a href="tentang.html" class="group px-8 py-3 md:px-10 md:py-4 rounded-full font-bold text-white border-2 border-white/30 hover:bg-white/10 transition flex items-center justify-center gap-3 backdrop-blur-sm">
+                        Pelajari Kami
+                    </a>
+                </div>
+            </div>
+
+            <div class="md:w-2/5 relative hidden md:block" data-aos="fade-left" data-aos-delay="200">
+                <div class="relative z-10 rounded-3xl overflow-hidden shadow-deep transform rotate-3 hover:rotate-0 transition duration-500 border-4 border-white/10">
+                    <img src="anakanak.jpg" alt="Anak Indonesia" class="w-full h-auto object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-giemas-green-dark/60 to-transparent"></div>
+                </div>
+                <div class="absolute -bottom-10 -left-10 w-32 h-32 bg-giemas-gold/30 rounded-full blur-3xl z-0 animate-pulse-slow"></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="relative z-20 -mt-16 px-4">
+        <div class="container mx-auto">
+            <div class="bg-white rounded-[2rem] shadow-deep p-6 md:p-10 grid grid-cols-1 md:grid-cols-3 gap-8 items-center border-b-8 border-giemas-gold relative overflow-hidden">
+                <div class="absolute inset-0 opacity-[0.03] bg-hero-pattern z-0 pointer-events-none"></div>
+                
+                <div class="text-center space-y-2 relative z-10 border-b md:border-b-0 md:border-r border-gray-100 pb-6 md:pb-0" data-aos="fade-up">
+                    <div class="inline-flex p-3 bg-giemas-green/10 rounded-2xl mb-2 text-giemas-green">
+                        <i class="fas fa-users text-2xl md:text-3xl"></i>
+                    </div>
+                    <h3 class="text-4xl md:text-5xl font-extrabold text-giemas-green counter" data-target="1520">0</h3>
+                    <p class="text-gray-500 font-semibold uppercase tracking-wider text-xs md:text-sm">Penerima Manfaat</p>
+                </div>
+                <div class="text-center space-y-2 relative z-10 border-b md:border-b-0 md:border-r border-gray-100 pb-6 md:pb-0" data-aos="fade-up" data-aos-delay="100">
+                    <div class="inline-flex p-3 bg-giemas-gold/10 rounded-2xl mb-2 text-giemas-gold">
+                        <i class="fas fa-hand-holding-usd text-2xl md:text-3xl"></i>
+                    </div>
+                    <h3 class="text-4xl md:text-5xl font-extrabold text-giemas-green text-gold-gradient"><span class="counter" data-target="3">0</span>,2 M+</h3>
+                    <p class="text-gray-500 font-semibold uppercase tracking-wider text-xs md:text-sm">Donasi Himpunan</p>
+                </div>
+                <div class="text-center space-y-2 relative z-10" data-aos="fade-up" data-aos-delay="200">
+                     <div class="inline-flex p-3 bg-giemas-green/10 rounded-2xl mb-2 text-giemas-green">
+                        <i class="fas fa-map-marked-alt text-2xl md:text-3xl"></i>
+                    </div>
+                    <h3 class="text-4xl md:text-5xl font-extrabold text-giemas-green counter" data-target="45">0</h3>
+                    <p class="text-gray-500 font-semibold uppercase tracking-wider text-xs md:text-sm">Titik Program</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="py-20 md:py-32 bg-giemas-white overflow-hidden">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col lg:flex-row items-center relative">
+                <div class="lg:w-7/12 relative z-10 mb-10 lg:mb-0" data-aos="fade-right">
+                    <div class="rounded-3xl overflow-hidden shadow-2xl relative h-64 md:h-[500px]">
+                        <img src="Contoh-Yayasan-.jpg" alt="Kegiatan Yayasan" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-giemas-green/20 mix-blend-multiply"></div>
+                    </div>
+                </div>
+                
+                <div class="lg:w-1/2 lg:-ml-20 z-20" data-aos="fade-up" data-aos-delay="200">
+                    <div class="bg-white p-8 md:p-14 rounded-3xl shadow-deep border-t-4 border-giemas-gold">
+                        <h4 class="text-giemas-gold font-bold uppercase tracking-widest mb-4 flex items-center gap-3 text-xs md:text-base">
+                            <span class="w-8 h-[2px] bg-giemas-gold"></span>
+                            Tentang Kami
+                        </h4>
+                        <h2 class="text-2xl md:text-4xl font-bold text-giemas-green mb-6 leading-tight">
+                            Dedikasi Hati Untuk <br> <span class="text-gold-gradient">Ibu Pertiwi.</span>
+                        </h2>
+                        <p class="text-gray-600 mb-8 leading-relaxed text-sm md:text-lg">
+                            Giemas Peduli Bangsa hadir sebagai manifestasi kepedulian sosial yang berfokus pada pembangunan karakter dan kesejahteraan masyarakat.
+                        </p>
+                        
+                        <div class="grid grid-cols-1 gap-y-3 mb-8">
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-check-circle text-giemas-gold text-lg"></i>
+                                <span class="font-semibold text-giemas-green text-sm md:text-base">Amanah & Transparan</span>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <i class="fas fa-check-circle text-giemas-gold text-lg"></i>
+                                <span class="font-semibold text-giemas-green text-sm md:text-base">Program Jangka Panjang</span>
+                            </div>
+                        </div>
+                        
+                        <a href="tentang.html" class="inline-flex items-center gap-2 text-giemas-green font-bold border-b-2 border-giemas-gold pb-1 hover:text-giemas-gold transition text-sm md:text-base">
+                            Lihat Selengkapnya <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-giemas-green-dark pt-20 pb-10 text-giemas-white relative overflow-hidden">
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-10">
+                 <img src="logo1.png" alt="Logo Footer" class="h-16 mx-auto mb-4 brightness-0 invert opacity-90">
+                 <h3 class="text-xl font-bold text-white">Giemas Peduli Bangsa</h3>
+                 <p class="text-white/50 text-sm mt-2">Membangun peradaban melalui kepedulian sosial.</p>
+            </div>
+            
+            <div class="border-t border-white/10 pt-8 text-center text-xs md:text-sm text-white/50">
+                <p>&copy; 2024 Giemas Peduli Bangsa Foundation. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            once: true,
+            offset: 50, 
+            duration: 800,
+            disable: 'mobile' 
+        });
+
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 10) {
+                navbar.classList.add('py-2');
+                navbar.classList.remove('py-4');
+            } else {
+                navbar.classList.add('py-4');
+                navbar.classList.remove('py-2');
+            }
+        });
+
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                menu.classList.add('hidden');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        }
+
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200; 
+
+        const animateCounters = () => {
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-target');
+                let count = 0;
+                const inc = target / speed;
+                
+                const updateCount = () => {
+                    count += inc;
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count);
+                        requestAnimationFrame(updateCount);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCount();
+            });
+        };
+
+        const statsSection = document.querySelector('.counter');
+        let hasAnimated = false;
+        if (statsSection) {
+            const observer = new IntersectionObserver((entries) => {
+                if (entries[0].isIntersecting && !hasAnimated) {
+                    animateCounters();
+                    hasAnimated = true;
+                    observer.disconnect();
+                }
+            }, { threshold: 0.1 });
+            observer.observe(statsSection.parentElement);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth overflow-x-hidden">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Donasi Sekarang - Giemas Peduli Bangsa</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+          theme: {
+            extend: {
+              colors: {
+                'giemas-green': {
+                    DEFAULT: '#0A4236',
+                    light: '#145E4F',
+                    dark: '#052920'
+                },
+                'giemas-gold': {
+                    DEFAULT: '#C7A35B',
+                    light: '#E5C580',
+                    subtle: '#F4EBD0'
+                },
+                'giemas-white': '#F9FAFB',
+              },
+              fontFamily: {
+                sans: ['Poppins', 'sans-serif'],
+              },
+              boxShadow: {
+                'glow': '0 0 20px rgba(199, 163, 91, 0.15)',
+                'card-hover': '0 20px 40px -10px rgba(10, 66, 54, 0.15)',
+              },
+              animation: {
+                'float': 'float 6s ease-in-out infinite',
+              },
+              keyframes: {
+                float: {
+                  '0%, 100%': { transform: 'translateY(0)' },
+                  '50%': { transform: 'translateY(-10px)' },
+                }
+              }
+            }
+          }
+        }
+    </script>
+    
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        body, html {
+            overflow-x: hidden;
+            width: 100%;
+        }
+        .bg-hero-pattern {
+            background-color: #0A4236;
+            background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23C7A35B' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        
+        .nominal-radio:checked + div {
+            background-color: #0A4236;
+            color: white;
+            border-color: #0A4236;
+            transform: scale(1.02);
+            box-shadow: 0 10px 15px -3px rgba(10, 66, 54, 0.2);
+        }
+        .nominal-radio:checked + div .check-icon {
+            opacity: 1;
+        }
+        
+        .tab-btn.active {
+            background-color: #F4EBD0;
+            color: #0A4236;
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 antialiased font-sans">
+
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-300 py-3 md:py-4">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="bg-white/95 backdrop-blur-xl rounded-full shadow-lg border border-white/40 px-5 py-3 flex justify-between items-center relative z-50">
+                <a href="index.html" class="flex items-center gap-3 group">
+                    <img src="logo1.png" alt="Logo" class="h-9 md:h-11 drop-shadow-sm">
+                    <div class="leading-tight block">
+                        <span class="block text-sm md:text-lg font-bold text-giemas-green tracking-tight">Giemas Peduli</span>
+                        <span class="block text-[8px] md:text-[10px] font-bold text-giemas-gold tracking-[0.15em] md:tracking-[0.25em] uppercase">Bangsa Foundation</span>
+                    </div>
+                </a>
+                
+                <div class="hidden md:flex space-x-1 items-center font-semibold text-sm text-giemas-green/80">
+                    <a href="index.html" class="px-4 py-2 rounded-full hover:text-giemas-green hover:bg-giemas-green/5 transition relative">Beranda</a>
+                    <a href="tentang.html" class="px-4 py-2 rounded-full hover:text-giemas-green hover:bg-giemas-green/5 transition relative">Tentang</a>
+                    <a href="program.html" class="px-4 py-2 rounded-full hover:text-giemas-green hover:bg-giemas-green/5 transition relative">Program</a>
+                    <a href="donasi.html" class="ml-4 bg-giemas-green text-white px-7 py-2.5 rounded-full shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition transform font-bold flex items-center gap-2">
+                        <i class="fas fa-heart text-giemas-gold"></i> Donasi
+                    </a>
+                </div>
+
+                <button class="md:hidden text-giemas-green text-2xl focus:outline-none" onclick="toggleMenu()">
+                    <i class="fas fa-bars" id="menu-icon"></i>
+                </button>
+            </div>
+
+            <div id="mobile-menu" class="hidden absolute top-full left-4 right-4 mt-2 bg-white rounded-2xl shadow-2xl p-6 flex flex-col space-y-4 md:hidden z-40 border border-gray-100 transform origin-top transition-all duration-300">
+                <a href="index.html" class="font-semibold text-giemas-green hover:text-giemas-gold border-b border-gray-100 pb-2">Beranda</a>
+                <a href="tentang.html" class="font-semibold text-giemas-green hover:text-giemas-gold border-b border-gray-100 pb-2">Tentang Kami</a>
+                <a href="program.html" class="font-semibold text-giemas-green hover:text-giemas-gold border-b border-gray-100 pb-2">Program</a>
+                <a href="donasi.html" class="text-center bg-giemas-gold text-white py-3 rounded-xl font-bold shadow-md active:scale-95 transition">Donasi Sekarang</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="relative pt-32 pb-20 md:pt-36 md:pb-24 bg-hero-pattern overflow-hidden">
+        <div class="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-gray-50 to-transparent"></div>
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <span class="inline-block py-1 px-3 rounded-full bg-white/10 border border-white/20 text-giemas-gold text-xs font-bold tracking-widest uppercase mb-4 backdrop-blur-sm animate-float">
+                ✨ Investasi Akhirat Terbaik
+            </span>
+            <h1 class="text-3xl md:text-5xl font-extrabold text-white mb-6 leading-tight" data-aos="zoom-in">
+                Satu Hati, <span class="text-giemas-gold italic">Sejuta Senyuman.</span>
+            </h1>
+            <p class="text-gray-300 max-w-xl mx-auto text-sm md:text-lg font-light mb-10" data-aos="fade-up">
+                Setiap rupiah yang Anda dermakan akan menjadi saksi kebaikan yang tak terputus.
+            </p>
+        </div>
+    </section>
+
+    <section class="relative -mt-16 z-20 pb-20">
+        <div class="container mx-auto px-4 md:px-6">
+            <div class="max-w-6xl mx-auto">
+                <div class="flex flex-col lg:flex-row gap-8">
+                    
+                    <div class="lg:w-7/12" data-aos="fade-up">
+                        <div class="bg-white rounded-3xl shadow-card-hover border border-gray-100 p-6 md:p-8">
+                            
+                            <div class="mb-8">
+                                <h3 class="text-lg md:text-xl font-bold text-giemas-green mb-4 flex items-center gap-2">
+                                    <span class="flex items-center justify-center w-8 h-8 rounded-full bg-giemas-gold text-white text-sm">1</span>
+                                    Pilih Nominal Donasi
+                                </h3>
+                                
+                                <div class="grid grid-cols-2 md:grid-cols-3 gap-3 md:gap-4 mb-4">
+                                    <label class="cursor-pointer group">
+                                        <input type="radio" name="nominal" value="50000" class="hidden nominal-radio" onchange="updateCustomAmount(50000)">
+                                        <div class="border-2 border-gray-100 rounded-xl p-3 md:p-4 text-center transition-all duration-300 hover:border-giemas-green/30 relative overflow-hidden bg-gray-50 group-hover:bg-white">
+                                            <div class="text-giemas-gold text-[10px] md:text-xs font-bold uppercase tracking-wider mb-1">Paket Makan</div>
+                                            <div class="text-gray-800 font-bold text-sm md:text-lg group-hover:text-giemas-green">Rp 50rb</div>
+                                            <i class="fas fa-check-circle absolute top-2 right-2 text-white opacity-0 transition-opacity check-icon"></i>
+                                        </div>
+                                    </label>
+                                    
+                                    <label class="cursor-pointer group">
+                                        <input type="radio" name="nominal" value="100000" class="hidden nominal-radio" onchange="updateCustomAmount(100000)" checked>
+                                        <div class="border-2 border-gray-100 rounded-xl p-3 md:p-4 text-center transition-all duration-300 hover:border-giemas-green/30 relative overflow-hidden bg-gray-50 group-hover:bg-white">
+                                            <div class="text-giemas-gold text-[10px] md:text-xs font-bold uppercase tracking-wider mb-1">Paket Sekolah</div>
+                                            <div class="text-gray-800 font-bold text-sm md:text-lg group-hover:text-giemas-green">Rp 100rb</div>
+                                            <i class="fas fa-check-circle absolute top-2 right-2 text-white opacity-0 transition-opacity check-icon"></i>
+                                        </div>
+                                    </label>
+                                    
+                                    <label class="cursor-pointer group">
+                                        <input type="radio" name="nominal" value="250000" class="hidden nominal-radio" onchange="updateCustomAmount(250000)">
+                                        <div class="border-2 border-gray-100 rounded-xl p-3 md:p-4 text-center transition-all duration-300 hover:border-giemas-green/30 relative overflow-hidden bg-gray-50 group-hover:bg-white">
+                                            <div class="text-giemas-gold text-[10px] md:text-xs font-bold uppercase tracking-wider mb-1">Santunan</div>
+                                            <div class="text-gray-800 font-bold text-sm md:text-lg group-hover:text-giemas-green">Rp 250rb</div>
+                                            <i class="fas fa-check-circle absolute top-2 right-2 text-white opacity-0 transition-opacity check-icon"></i>
+                                        </div>
+                                    </label>
+                                </div>
+                                
+                                <div class="relative">
+                                    <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+                                        <span class="text-gray-500 font-bold">Rp</span>
+                                    </div>
+                                    <input type="number" id="custom-amount" class="w-full pl-12 pr-4 py-3 md:py-4 bg-gray-50 border-2 border-gray-100 rounded-xl focus:outline-none focus:border-giemas-gold focus:ring-0 transition font-bold text-gray-800 text-base md:text-lg placeholder-gray-400" placeholder="Masukan nominal lainnya..." oninput="clearRadio()">
+                                </div>
+                            </div>
+
+                            <div class="mb-8">
+                                <h3 class="text-lg md:text-xl font-bold text-giemas-green mb-4 flex items-center gap-2">
+                                    <span class="flex items-center justify-center w-8 h-8 rounded-full bg-giemas-gold text-white text-sm">2</span>
+                                    Data Donatur
+                                </h3>
+                                <div class="space-y-4">
+                                    <input type="text" placeholder="Nama Lengkap" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-giemas-green transition">
+                                    <input type="text" placeholder="No. WhatsApp" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-giemas-green transition">
+                                    <textarea rows="2" placeholder="Doa (Opsional)" class="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:border-giemas-green transition"></textarea>
+                                </div>
+                            </div>
+
+                            <button type="button" class="w-full bg-gradient-to-r from-giemas-green to-giemas-green-light text-white font-bold py-4 rounded-xl shadow-lg hover:shadow-glow hover:scale-[1.01] transition duration-300 flex items-center justify-center gap-2 group">
+                                Lanjut Pembayaran <i class="fas fa-arrow-right group-hover:translate-x-1 transition"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lg:w-5/12" data-aos="fade-up" data-aos-delay="100">
+                        <div class="bg-giemas-green rounded-3xl p-1 shadow-card-hover overflow-hidden">
+                            <div class="flex p-1 bg-giemas-green-dark/30 rounded-t-3xl">
+                                <button onclick="switchTab('transfer')" id="btn-transfer" class="tab-btn active flex-1 py-3 text-sm font-medium rounded-2xl transition-all duration-300">Transfer Bank</button>
+                                <button onclick="switchTab('qris')" id="btn-qris" class="tab-btn text-white/60 flex-1 py-3 text-sm font-medium rounded-2xl transition-all duration-300 hover:text-white">QRIS / E-Wallet</button>
+                            </div>
+
+                            <div class="p-6 md:p-8 bg-giemas-green relative min-h-[400px]">
+                                <div class="absolute top-0 right-0 w-64 h-64 bg-white/5 rounded-full blur-3xl -mr-16 -mt-16 pointer-events-none"></div>
+
+                                <div id="tab-transfer" class="space-y-6 transition-all duration-300">
+                                    <p class="text-white/80 text-sm mb-4">Silakan transfer ke salah satu rekening resmi di bawah ini:</p>
+                                    
+                                    <div class="group bg-white/10 backdrop-blur-md border border-white/10 rounded-2xl p-5 hover:bg-white/15 transition cursor-pointer relative overflow-hidden" onclick="copyText('1670009878652')">
+                                        <div class="flex justify-between items-center mb-4 relative z-10">
+                                            <img src="mandiri.png" alt="Mandiri" class="h-6 brightness-0 invert">
+                                            <span class="text-xs text-giemas-gold font-bold border border-giemas-gold/30 px-2 py-0.5 rounded">COPY</span>
+                                        </div>
+                                        <div class="text-white font-mono text-lg md:text-xl tracking-wider font-bold mb-1 relative z-10">167-00-0987865-2</div>
+                                        <div class="text-white/50 text-xs relative z-10">A.n Yayasan Giemas Peduli</div>
+                                    </div>
+
+                                    <div class="group bg-white/10 backdrop-blur-md border border-white/10 rounded-2xl p-5 hover:bg-white/15 transition cursor-pointer relative overflow-hidden" onclick="copyText('039301062022306')">
+                                        <div class="flex justify-between items-center mb-4 relative z-10">
+                                            <img src="Logo_BRI.png" alt="BRI" class="h-6 brightness-0 invert">
+                                            <span class="text-xs text-giemas-gold font-bold border border-giemas-gold/30 px-2 py-0.5 rounded">COPY</span>
+                                        </div>
+                                        <div class="text-white font-mono text-lg md:text-xl tracking-wider font-bold mb-1 relative z-10">0393-01-062022-30-6</div>
+                                        <div class="text-white/50 text-xs relative z-10">A.n Yayasan Giemas Peduli</div>
+                                    </div>
+                                </div>
+
+                                <div id="tab-qris" class="hidden transition-all duration-300 flex flex-col items-center text-center pt-4">
+                                    <div class="bg-white p-3 rounded-2xl shadow-lg mb-6 transform hover:scale-105 transition duration-300">
+                                        <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=GiemasPeduliOfficial" alt="QR Code" class="w-40 h-40 md:w-48 md:h-48 rounded-lg mix-blend-darken">
+                                    </div>
+                                    <h4 class="text-white font-bold text-lg mb-1">Scan untuk Donasi</h4>
+                                    <p class="text-white/60 text-xs max-w-xs mx-auto mb-6">Mendukung GoPay, OVO, Dana, ShopeePay, LinkAja.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-giemas-green-dark py-8 text-center text-white/50 text-xs md:text-sm">
+        <div class="container mx-auto">
+            <p>&copy; 2024 Giemas Peduli Bangsa Foundation.</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ once: true, offset: 50, duration: 800 });
+
+        function updateCustomAmount(val) {
+            document.getElementById('custom-amount').value = val;
+        }
+
+        function clearRadio() {
+            const radios = document.querySelectorAll('.nominal-radio');
+            radios.forEach(r => r.checked = false);
+        }
+
+        function switchTab(tabName) {
+            const btnTransfer = document.getElementById('btn-transfer');
+            const btnQris = document.getElementById('btn-qris');
+            const contentTransfer = document.getElementById('tab-transfer');
+            const contentQris = document.getElementById('tab-qris');
+
+            if (tabName === 'transfer') {
+                btnTransfer.classList.add('active', 'text-giemas-green');
+                btnTransfer.classList.remove('text-white/60');
+                btnQris.classList.remove('active', 'text-giemas-green');
+                btnQris.classList.add('text-white/60');
+                
+                contentTransfer.classList.remove('hidden');
+                contentQris.classList.add('hidden');
+            } else {
+                btnQris.classList.add('active', 'text-giemas-green');
+                btnQris.classList.remove('text-white/60');
+                btnTransfer.classList.remove('active', 'text-giemas-green');
+                btnTransfer.classList.add('text-white/60');
+                
+                contentQris.classList.remove('hidden');
+                contentTransfer.classList.add('hidden');
+            }
+        }
+
+        function copyText(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('Nomor rekening berhasil disalin!');
+            });
+        }
+        
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 10) {
+                navbar.classList.add('py-2');
+                navbar.classList.remove('py-4');
+            } else {
+                navbar.classList.add('py-4');
+                navbar.classList.remove('py-2');
+            }
+        });
+
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            if (menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            } else {
+                menu.classList.add('hidden');
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            }
+        }
+    </script>
+</body>
+</html>
